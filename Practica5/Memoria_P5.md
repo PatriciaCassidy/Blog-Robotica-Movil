@@ -9,7 +9,7 @@ El problema tiene dos partes que se resuelven a la vez:
 - **Exploración:** el robot debe deambular por el entorno visitando las zonas aún no exploradas hasta cubrirlo por completo, sin chocar.
 - **Construcción del mapa:** con cada barrido del láser se actualiza una rejilla de ocupación usando un modelo sensorial probabilístico y la regla de Bayes para combinar las evidencias, con mecanismos de saturación para que la inercia de la creencia no sea excesiva.
 
-La solución está realizada en Python y utiliza únicamente `HAL`, `WebGUI` y `Frequency` junto con `numpy` y `math`. Además, se ha probado la misma técnica sobre `HAL.getOdom2` y `HAL.getOdom3`, que tienen más ruido, para comprobar cómo se deteriora el mapa al empeorar la localización.
+La solución está realizada en Python y utiliza únicamente `HAL`, `WebGUI` y `Frequency` junto con `numpy` y `math`. Además, se ha probado la misma técnica con una odometría con más ruido, añadido por software sobre `HAL.getOdom`, para comprobar cómo se deteriora el mapa al empeorar la localización.
 
 ## 2. Planteamiento del problema
 
@@ -138,22 +138,34 @@ En cada iteración del bucle principal se realizan los siguientes pasos:
 - **Mapa deformado al girar.** Integrar barridos mientras el robot gira deprisa emborrona las paredes, porque un pequeño error de orientación se amplifica con la distancia. Se solucionó no integrando barridos con `|W| > 1 rad/s`.
 - **Rayos que se solapan.** Sumar varias veces la misma evidencia de una celda en un mismo barrido hacía que se saturaran demasiado pronto, por lo que cada celda suma una vez por barrido.
 - **Bucles y atascos.** Algunos objetivos son inalcanzables o el robot se queda pegado a una estantería. Se resolvió con la marcha atrás, el descarte de objetivos y los tiempos máximos.
+- **Odometrías ruidosas inexistentes.** `HAL.getOdom2` y `HAL.getOdom3` no existen en esta versión de Unibotics y dan `AttributeError`. Se resolvió añadiendo ruido por software sobre `HAL.getOdom` (apartado 8.1).
 - **Lentitud del simulador.** El RTF estuvo en torno a 0,11-0,14 y la aplicación funcionaba a unos 8 Hz en vez de los 20 Hz pedidos, así que los tiempos reales son mucho mayores que los simulados. Por eso todos los temporizadores del programa usan el tiempo de simulación.
 
 ## 8. Resultados
 
 Con `HAL.getOdom` el robot recorre toda la nave y construye un mapa completo y limpio, con los pasillos en blanco, las paredes y estanterías en negro y el exterior en gris. La exploración se completa en aproximadamente **2 min 49 s de tiempo simulado**, que en tiempo real fueron unos 15 minutos por la lentitud del simulador.  
 
-<img width="2736" height="1558" alt="image" src="https://github.com/user-attachments/assets/9a3ee21d-5ec0-416d-8cc9-a3315e750b1b" />
+
+<img width="2736" height="1558" alt="image" src="https://github.com/user-attachments/assets/bbb7ac5f-dae9-46df-804b-d10a76a6d520" />
 
 
 ### 8.1. Prueba con odometría ruidosa
 
-La misma técnica se ha ejecutado cambiando únicamente `ODOM = HAL.getOdom` por `HAL.getOdom2` y `HAL.getOdom3`, que tienen más ruido. El algoritmo no cambia: solo la fuente de localización.
+El enunciado propone repetir la construcción del mapa con localizaciones más ruidosas (`HAL.getOdom2` y `HAL.getOdom3`). Esas funciones no existen en la versión de Unibotics utilizada, por lo que el ruido se ha **añadido por software** sobre `HAL.getOdom`.
 
-![Mapa final con getOdom2](capturas/mapa_getOdom2.png)
+Para ello, la línea `ODOM = HAL.getOdom` se sustituye por una función `ODOM()` que simula una odometría real. En cada iteración calcula cuánto se ha movido y girado el robot entre dos lecturas de `HAL.getOdom` y suma ese avance a una posición estimada propia, pero con error:
 
-![Mapa final con getOdom3](capturas/mapa_getOdom3.png)
+- **Distancia recorrida:** se multiplica por `1 + N(0, SIG_D)`, un error relativo con distribución normal.
+- **Giro:** se multiplica por `1 + N(0, SIG_W)`, y se añade un pequeño ruido aditivo de 0,0005 rad.
+
+Como el error se integra paso a paso, se acumula con el tiempo (deriva), igual que en una odometría real, y la posición estimada se separa cada vez más de la verdadera. El mapa se construye colocando cada barrido del láser en esa posición estimada, y el resto del algoritmo no cambia: solo la fuente de localización. Se han probado tres niveles de ruido (con `SIG_W = 0,05` fijo en todas las pruebas con ruido), además de la referencia sin ruido:
+
+| Prueba                 | `SIG_D` | `SIG_W` |
+| ---------------------- | ------- | ------- |
+| Sin ruido (`getOdom`)  | 0       | 0       |
+| Ruido bajo             | 0,02    | 0,05    |
+| Ruido medio            | 0,05    | 0,05    |
+| Ruido alto             | 0,10    | 0,05    |
 
 ## 9. Conclusión
 
@@ -161,7 +173,7 @@ Se ha desarrollado un programa que explora de forma autónoma una nave industria
 
 El mapa utiliza un modelo sensorial axial y la regla de Bayes en forma de log-odds, con saturación para limitar la inercia, y solo integra barridos nuevos cuando el robot se ha movido y no gira deprisa. La exploración combina un barrido por pasadas, que elige el lado donde hay más zona sin explorar, con una búsqueda de fronteras entre zonas blancas y grises que completa los huecos, además de la marcha atrás y el descarte de objetivos para no quedarse atascado.
 
-La principal ventaja del enfoque es su sencillez y su robustez: cada celda se actualiza de forma independiente, se pueden fusionar evidencias ruidosas y el mapa se utiliza directamente para decidir adónde ir. Como contrapartida, la exploración es heurística y no garantiza cubrir todos los rincones en todos los mundos, el mapa es estático y 2D, y sobre todo depende de la calidad de la localización: sin SLAM, un error de odometría deforma el mapa, como se comprueba con `getOdom2` y `getOdom3`. Una posible mejora sería corregir la posición del robot comparando cada barrido con el mapa ya construido.
+La principal ventaja del enfoque es su sencillez y su robustez: cada celda se actualiza de forma independiente, se pueden fusionar evidencias ruidosas y el mapa se utiliza directamente para decidir adónde ir. Como contrapartida, la exploración es heurística y no garantiza cubrir todos los rincones en todos los mundos, el mapa es estático y 2D, y sobre todo depende de la calidad de la localización: sin SLAM, un error de odometría deforma el mapa, como se comprueba con la odometría a la que se ha añadido ruido. Una posible mejora sería corregir la posición del robot comparando cada barrido con el mapa ya construido.
 
 ## 10. Capturas y vídeo de demostración
 
@@ -171,4 +183,6 @@ La principal ventaja del enfoque es su sencillez y su robustez: cada celda se ac
 
 ### Vídeo de demostración
 
-V
+Vídeo.mp4
+
+*Vídeo acelerado, ya que en tiempo real duraba mucho por el bajo RTF del simulador; en tiempo de simulación la exploración se completa en menos de 3 minutos.
