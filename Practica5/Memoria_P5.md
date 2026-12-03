@@ -1,4 +1,4 @@
-# Práctica: Mapa de ocupación probabilístico con láser (Laser Mapping)
+# Práctica 5: Mapa de ocupación probabilístico con láser (Laser Mapping)
 
 ## 1. Introducción
 
