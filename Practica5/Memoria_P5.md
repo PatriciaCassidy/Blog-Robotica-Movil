@@ -142,9 +142,10 @@ En cada iteración del bucle principal se realizan los siguientes pasos:
 
 ## 8. Resultados
 
-Con `HAL.getOdom` el robot recorre toda la nave y construye un mapa completo y limpio, con los pasillos en blanco, las paredes y estanterías en negro y el exterior en gris. La exploración se completa en aproximadamente **2 min 49 s de tiempo simulado**, que en tiempo real fueron unos 15 minutos por la lentitud del simulador.
+Con `HAL.getOdom` el robot recorre toda la nave y construye un mapa completo y limpio, con los pasillos en blanco, las paredes y estanterías en negro y el exterior en gris. La exploración se completa en aproximadamente **2 min 49 s de tiempo simulado**, que en tiempo real fueron unos 15 minutos por la lentitud del simulador.  
 
-![Mapa final con getOdom](capturas/mapa_getOdom.png)
+<img width="2736" height="1558" alt="image" src="https://github.com/user-attachments/assets/9a3ee21d-5ec0-416d-8cc9-a3315e750b1b" />
+
 
 ### 8.1. Prueba con odometría ruidosa
 
