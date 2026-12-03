@@ -155,8 +155,6 @@ La misma técnica se ha ejecutado cambiando únicamente `ODOM = HAL.getOdom` por
 
 ![Mapa final con getOdom3](capturas/mapa_getOdom3.png)
 
-> **Completar con las capturas y observaciones de cada ejecución.** Se espera que al aumentar el ruido aparezcan paredes dobles o borrosas, esquinas redondeadas y estanterías desplazadas, porque cada barrido se integra en una posición ligeramente equivocada y las evidencias de ocupación y de vacío se contradicen entre sí. Esto ilustra cómo la calidad del mapa depende de la precisión de la localización: el error de posición debe ser menor que el tamaño de la celda para que la rejilla sea consistente.
-
 ## 9. Conclusión
 
 Se ha desarrollado un programa que explora de forma autónoma una nave industrial y construye un mapa de ocupación probabilístico en rejilla a partir del láser y de la odometría.
@@ -173,6 +171,4 @@ La principal ventaja del enfoque es su sencillez y su robustez: cada celda se ac
 
 ### Vídeo de demostración
 
-Vídeo.mp4
-
-*Vídeo acelerado, ya que en tiempo real duraba mucho por el bajo RTF del simulador; en tiempo de simulación la exploración se completa en menos de 3 minutos.
+V
