@@ -177,12 +177,22 @@ La principal ventaja del enfoque es su sencillez y su robustez: cada celda se ac
 
 ## 10. Capturas y vídeo de demostración
 
-### Capturas del simulador
+### Capturas del simulador  
 
-![Simulación](capturas/simulacion.png)
+<img width="2040" height="1144" alt="image" src="https://github.com/user-attachments/assets/1b8e9c2d-89d2-4629-a02a-ddd589badf24" />
 
-### Vídeo de demostración
 
-Vídeo.mp4
+### Vídeo de demostración  
 
-*Vídeo acelerado, ya que en tiempo real duraba mucho por el bajo RTF del simulador; en tiempo de simulación la exploración se completa en menos de 3 minutos.
+
+
+
+
+https://github.com/user-attachments/assets/b78271f5-dfa0-42c8-835c-cc71cc920bdd
+
+
+
+
+
+
+
