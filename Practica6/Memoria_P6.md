@@ -92,7 +92,11 @@ Para que el robot recorra la casa y pueda distinguir entre zonas parecidas, `rea
 
 https://github.com/user-attachments/assets/c3a1327b-f904-4f72-9617-c924f1a8ffb5
 
-  - `00:38–01:18`: seguimiento estable con 150 partículas (`Elapsed: 0.02–0.04 s`).
+  - `Video 2`: seguimiento estable con 150 partículas.
+    
+
+https://github.com/user-attachments/assets/b3c89bd9-aa1b-4efd-8058-4a3118d1acaf
+
   - `01:20–01:30`: subida dinámica de partículas (`150 → 300`) en zona de giro/esquina.
 - **Prueba de secuestro / reinicio (opcional):** `[Pega aquí tu enlace de YouTube]`
 
