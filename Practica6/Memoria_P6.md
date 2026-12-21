@@ -102,7 +102,9 @@ https://github.com/user-attachments/assets/b3c89bd9-aa1b-4efd-8058-4a3118d1acaf
 
 https://github.com/user-attachments/assets/9857fba8-11fd-4dd2-a207-e352f055ac79
 
-- **Prueba de secuestro / reinicio (opcional):** `[Pega aquí tu enlace de YouTube]`
+- **Prueba de secuestro / reinicio (opcional):**
+
+https://github.com/user-attachments/assets/cb850820-346b-4440-9718-fc5808963a2f
 
 ### Resumen en ejecución (*Vacuums House*)
 
