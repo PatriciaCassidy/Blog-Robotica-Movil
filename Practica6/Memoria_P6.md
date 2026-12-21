@@ -97,7 +97,11 @@ https://github.com/user-attachments/assets/c3a1327b-f904-4f72-9617-c924f1a8ffb5
 
 https://github.com/user-attachments/assets/b3c89bd9-aa1b-4efd-8058-4a3118d1acaf
 
-  - `01:20–01:30`: subida dinámica de partículas (`150 → 300`) en zona de giro/esquina.
+  - `Video 3`: subida dinámica de partículas (`150 → 300`) en zona de giro/esquina.
+    
+
+https://github.com/user-attachments/assets/9857fba8-11fd-4dd2-a207-e352f055ac79
+
 - **Prueba de secuestro / reinicio (opcional):** `[Pega aquí tu enlace de YouTube]`
 
 ### Resumen en ejecución (*Vacuums House*)
