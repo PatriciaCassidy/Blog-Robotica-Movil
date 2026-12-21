@@ -110,10 +110,10 @@ https://github.com/user-attachments/assets/cb850820-346b-4440-9718-fc5808963a2f
 
 | Fase | Partículas | Memoria | Tiempo por actualización (`Elapsed`) |
 | :--- | :---: | :---: | :---: |
-| Localización global inicial | 800 | ~177.4 MB | 0.11 – 0.32 s |
-| Convergencia hacia el robot | 800 → 207 | ~177.4 MB | 0.05 – 0.19 s |
-| Seguimiento estable | 150 | ~177.4 MB | 0.02 – 0.04 s |
-| Giro / aumento de incertidumbre | 150 → 300 | ~177.4 MB | 0.02 – 0.07 s |
+| Localización global inicial | 800 | ~177 – 179 MB | 0.11 – 0.46 s |
+| Convergencia hacia el robot | 800 → 207 | ~177 – 179 MB | 0.05 – 0.19 s |
+| Seguimiento estable | 150 | ~177 – 179 MB | 0.02 – 0.04 s |
+| Giro / aumento de incertidumbre | 150 → 300 | ~177 – 179 MB | 0.02 – 0.07 s |
 
 ## 7. Conclusión
 El filtro AMCL localiza bien al robot por la casa combinando odometría y láser, aplicando todo lo visto en clase: partículas, modelo de movimiento con ruido, modelo de observación láser con distancia Manhattan, remuestreo por ruleta con ruido térmico, adaptación del número de partículas (**KLD-Sampling**) y recuperación si se pierde (**Augmented-MCL** y reinicio aleatorio).
