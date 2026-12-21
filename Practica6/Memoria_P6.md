@@ -87,7 +87,11 @@ Para que el robot recorra la casa y pueda distinguir entre zonas parecidas, `rea
 
 ### Vídeos de la solución
 - **Localización global, seguimiento y adaptación KLD:** `[Pega aquí tu enlace de YouTube]`
-  - `00:08–00:22`: localización global inicial con 800 partículas y convergencia.
+  - `Video 1`: localización global inicial con 800 partículas y convergencia.
+    
+
+https://github.com/user-attachments/assets/c3a1327b-f904-4f72-9617-c924f1a8ffb5
+
   - `00:38–01:18`: seguimiento estable con 150 partículas (`Elapsed: 0.02–0.04 s`).
   - `01:20–01:30`: subida dinámica de partículas (`150 → 300`) en zona de giro/esquina.
 - **Prueba de secuestro / reinicio (opcional):** `[Pega aquí tu enlace de YouTube]`
